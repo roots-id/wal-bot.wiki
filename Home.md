@@ -46,7 +46,7 @@ sequenceDiagram
 12) The user activates the QR Scan functionality in RootsWallet.
 13) RootsWallet scans the QR Code 
 14) RootsWallet forwards the invitation to the Mediator.
-15) The Mediator executes the [issue credential protocol](https://github.com/roots-id/wal-agent/wiki/Documentation#receive-invitation) with the Controller.
+15) The Mediator executes the [issue credential protocol](https://github.com/roots-id/wal-agent/wiki/Documentation#issue-credential) with the Controller.
 ## Credential attributes
 
 | Attribute     | Type     | Description                                                              |
