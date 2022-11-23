@@ -1,3 +1,5 @@
+# Discord Social Credential
+
 Discord is widely used in the Cardano and Catalyst communities. On the other side, ATALA Prism DIDs are taking momentum on many projects. How can those identities be linked together?
 
 This is the design of Discord Social Credentials. The goal is to create a credential that can link a Discord account to a DID. This will allow the issuance of a credential that can be used outside the Discord platform to prove that a DID controller also owns a Discord account. 
