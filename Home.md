@@ -1,4 +1,10 @@
-##
+# Discord Social Credential
+
+Discord is widely used in the Cardano and Catalyst communities. On the other side, ATALA Prism DIDs are taking momentum on many projects. How can those identities be linked together?
+
+This is the design of Discord Social Credentials. The goal is to create a credential that can link a Discord account to a DID. This will allow the issuance of a credential that can be used outside the Discord platform to prove that a DID controller also owns a Discord account. 
+
+## Sequence Diagram
 
 ```mermaid
 sequenceDiagram
@@ -48,6 +54,8 @@ sequenceDiagram
 14) RootsWallet forwards the invitation to the Mediator.
 15) The Mediator executes the [issue credential protocol](https://github.com/roots-id/wal-agent/wiki/Documentation#issue-credential) with the Controller.
 ## Credential attributes
+
+The credential attributes are defined in the table below:
 
 | Attribute     | Type     | Description                                                              |
 |---------------|----------|--------------------------------------------------------------------------|
