@@ -12,7 +12,7 @@ sequenceDiagram
   participant WA as Controller<br>Business Logic + WalAgent
   
 
-  U ->> DC: Sends a message to WalBot (via Discord)
+  U ->> DC: Sends a message to WalBot
   DC->> WB: Forwards message (onMessage event)
   WB->> DC: Replies with instructions in a DM to the user
   U->> DC: Reads instructions
@@ -30,7 +30,23 @@ sequenceDiagram
 
    
 ```
+## Steps
 
+1) The user sends a message to WalBot through Discord. It can be a direct message (DM) or a channel message tagging WalBot. 
+2) WalBot receives the message with the onMessage event. The message can be anything, except a command. A command message is a string that starts with a slash (/) and contains the name of the command.
+3) WalBot replies in a DM to the user with instructions to request the verifiable credential.
+4) The user reads the instructions
+5) The user sends a command message to WalBot requesting the credential. In this case, the command is /issue-credential.
+6) The command message is received by WalBot with the onMessage event.
+7) WalBot uses the discord API to get the user's metadata (username, discriminator, id, etc). The metadata is sent to the Controller as part of the request for an OOB Invitation.
+8) The Controller receives the request for an OOB Invitation and stores the user's metadata in a database. The metadata is linked to the invitation pthid. The pthid is a unique identifier for the invitation thread.
+9) The Controller returns the OOB Invitation to WalBot in url format.
+10) WalBot replies in a DM to the user with the OOB Invitation in a QR Code Format (WalBot makes the transformation). 
+11) The user reads the instructions 
+12) The user activates the QR Scan functionality in RootsWallet.
+13) RootsWallet scans the QR Code 
+14) RootsWallet forwards the invitation to the Mediator.
+15) The Mediator executes the [issue credential protocol](https://github.com/roots-id/wal-agent/wiki/Documentation#receive-invitation) with the Controller.
 ## Credential attributes
 
 | Attribute     | Type     | Description                                                              |
